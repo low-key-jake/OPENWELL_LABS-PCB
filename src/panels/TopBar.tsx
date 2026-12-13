@@ -23,7 +23,7 @@ const BRAND = "flex h-8 shrink-0 items-center gap-2 px-1.5 text-[15px] font-[750
 function BrandMark() {
   return (
     <>
-      <OpenwellMark className="h-[18px] w-[22px]" />
+      <OpenwellMark className="size-[22px]" />
       <span className="hidden lg:inline">
         <OpenwellWordmark compact />
       </span>

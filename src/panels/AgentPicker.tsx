@@ -18,7 +18,7 @@ export function AgentLogo({ id }: { id: string }): ReactNode {
   if (id.startsWith("claude")) return <ClaudeLogo />
   if (id.startsWith("codex")) return <OpenAiLogo />
   if (id.startsWith("cursor")) return <CursorLogo />
-  if (id === SAKURA_AGENT) return <OpenwellMark className="h-[11px] w-[13px] text-ink" />
+  if (id === SAKURA_AGENT) return <OpenwellMark className="size-[13px] text-ink" />
   return <Bot size={13} className="shrink-0 text-ink-2" aria-hidden />
 }
 

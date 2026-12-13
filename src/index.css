@@ -1,5 +1,14 @@
 @import "@fontsource-variable/geist";
 @import "@fontsource/geist-mono";
+/* The Openwell Labs website's display and technical faces. */
+@import "@fontsource/oxanium/400.css";
+@import "@fontsource/oxanium/600.css";
+@import "@fontsource/oxanium/700.css";
+@import "@fontsource/lexend-exa/500.css";
+@import "@fontsource/lexend-exa/700.css";
+/* The console's pixel labels and read-outs. */
+@import "@fontsource/silkscreen/400.css";
+@import "@fontsource/vt323/400.css";
 /* Scan this package only. Under the host's bundler, automatic detection starts at the
    host's root and would generate a utility for every class the host itself uses. */
 @import "tailwindcss" source(none);
@@ -8,50 +17,54 @@
 @source not "./lib/kicadFont";
 
 /*
-  Cherry Blossom's palette: the neutrals are the marketing site's warm paper-cream by
-  day and plum-dark at night, with the brand cherry as the one accent. Chrome stays quiet so the board itself carries
-  the colour. The dark theme below swaps the same tokens; canvas colours live in
-  src/editor/theme.ts.
+  Openwell Labs' palette: the website's five finishes (Light, Dark, Solder Mask, Blueprint and
+  Powered On), switched by data-theme on <html>. The tokens here read the finish's raw values
+  (--ow-*, below), so every panel re-skins with it. Canvas colours live in src/editor/theme.ts,
+  which paints light for the Light finish and dark for the rest.
 */
 @theme {
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, monospace;
+  --font-display: "Lexend Exa", "Geist Variable", sans-serif;
+  --font-tech: "Oxanium", "Geist Variable", sans-serif;
 
-  --color-paper: #ffffff;
-  --color-surface: #ffffff;
-  --color-chrome: #f5f5f5;
-  --color-chrome-2: #e4e4e7;
+  --color-paper: var(--ow-bg);
+  --color-surface: var(--ow-surface);
+  --color-chrome: var(--ow-bg-2);
+  --color-chrome-2: var(--ow-surface-2);
   /* The selected segment of a segmented control, raised off its chrome-2 track. */
-  --color-raised: #ffffff;
-  --color-hover: #f4f4f5;
-  --color-field: #ffffff;
-  --color-line: #e4e4e7;
-  --color-ink: #09090b;
-  --color-ink-2: #52525b;
-  --color-ink-3: #a1a1aa;
+  --color-raised: var(--ow-raised);
+  --color-hover: var(--ow-hover);
+  --color-field: var(--ow-field);
+  --color-line: var(--ow-line);
+  --color-line-2: var(--ow-line-2);
+  --color-ink: var(--ow-ink);
+  --color-ink-2: var(--ow-ink-2);
+  --color-ink-3: var(--ow-ink-3);
 
-  /* Pure black-and-white Openwell Labs accent palette. */
-  --color-brand: #09090b;
-  --color-on-brand: #ffffff;
-  --color-brand-soft: #f4f4f5;
+  --color-brand: var(--ow-accent);
+  --color-on-brand: var(--ow-accent-ink);
+  --color-brand-soft: var(--ow-accent-soft);
+  --color-glow: var(--ow-glow);
+  --color-phosphor: var(--ow-phosphor);
   --color-silk: #f4f4f5;
   --color-top: #ff3b3b;
   --color-bottom: #4a5bff;
 
-  --color-select: #09090b;
-  --color-select-soft: #e4e4e7;
+  --color-select: var(--ow-accent);
+  --color-select-soft: var(--ow-accent-soft);
   /* The active tool in a toolbar. */
-  --color-active: #09090b;
-  --color-on-active: #ffffff;
-  --color-danger: #cf3a3d;
-  --color-danger-soft: #fbe9e9;
-  --color-warn: #b97c12;
-  --color-ok: #2f8a57;
+  --color-active: var(--ow-accent);
+  --color-on-active: var(--ow-accent-ink);
+  --color-danger: var(--ow-danger);
+  --color-danger-soft: var(--ow-danger-soft);
+  --color-warn: var(--ow-warn);
+  --color-ok: var(--ow-ok);
 
-  --shadow-chip: 0 1px 2px rgba(0, 0, 0, 0.08);
-  --shadow-float: 0 4px 14px rgba(0, 0, 0, 0.08);
-  --shadow-menu: 0 12px 32px rgba(0, 0, 0, 0.14);
-  --shadow-dialog: 0 18px 48px rgba(0, 0, 0, 0.18);
+  --shadow-chip: var(--ow-shadow-chip);
+  --shadow-float: var(--ow-shadow-float);
+  --shadow-menu: var(--ow-shadow-menu);
+  --shadow-dialog: var(--ow-shadow-dialog);
 
   --radius-ctl: 6px;
   --radius-panel: 10px;
@@ -88,54 +101,201 @@
   }
 }
 
-:root {
+/* Light: paper and ink. */
+:root,
+:root[data-theme="light"] {
   color-scheme: light;
+  --ow-bg: #f3f4f6;
+  --ow-bg-2: #eaecef;
+  --ow-surface: #ffffff;
+  --ow-surface-2: #e6e8ec;
+  --ow-raised: #ffffff;
+  --ow-hover: #eef0f3;
+  --ow-field: #ffffff;
+  --ow-line: rgba(11, 12, 14, 0.1);
+  --ow-line-2: rgba(11, 12, 14, 0.2);
+  --ow-ink: #0b0c0e;
+  --ow-ink-2: #5a606b;
+  --ow-ink-3: #9aa0aa;
+  --ow-accent: #0b0c0e;
+  --ow-accent-ink: #ffffff;
+  --ow-accent-soft: rgba(11, 12, 14, 0.07);
+  --ow-glow: rgba(124, 92, 255, 0.3);
+  /* What a CRT glows in this finish: the console's screen and read-outs. */
+  --ow-phosphor: #c4b3ff;
+  /* The console's one loud colour: the big button, the lit LEDs. */
+  --ow-hot: #7c5cff;
+  --ow-hot-ink: #ffffff;
+  --ow-danger: #cf3a3d;
+  --ow-danger-soft: #fbe9e9;
+  --ow-warn: #b97c12;
+  --ow-ok: #2f8a57;
+  --ow-shadow-chip: 0 1px 2px rgba(0, 0, 0, 0.08);
+  --ow-shadow-float: 0 4px 14px rgba(0, 0, 0, 0.08);
+  --ow-shadow-menu: 0 12px 32px rgba(0, 0, 0, 0.14);
+  --ow-shadow-dialog: 0 18px 48px rgba(0, 0, 0, 0.18);
+  /* The console's moulded case. */
+  --ow-case: #e2e4e8;
+  --ow-case-2: #d4d7dd;
+  --ow-case-hi: #fbfbfc;
+  --ow-case-lo: #a9aeb8;
 }
 
-/*
-  Dark: the plum-dark neutrals. Surfaces step up in lightness
-  (paper < chrome < surface < raised) so panels separate without heavy borders.
-*/
-:root[data-theme="dark"] {
+/* The finishes below are dark underneath: they share the dark shadows and status colours. */
+:root[data-theme="dark"],
+:root[data-theme="solder"],
+:root[data-theme="blueprint"],
+:root[data-theme="powered"] {
   color-scheme: dark;
-
-  --color-paper: #000000;
-  --color-chrome: #0a0a0a;
-  --color-surface: #121212;
-  --color-chrome-2: #1c1c1e;
-  --color-raised: #27272a;
-  --color-hover: #18181b;
-  --color-field: #09090b;
-  --color-line: #27272a;
-  --color-ink: #ffffff;
-  --color-ink-2: #a1a1aa;
-  --color-ink-3: #71717a;
-
-  --color-brand: #ffffff;
-  --color-on-brand: #000000;
-  --color-brand-soft: #1c1c1e;
-  --color-silk: #f4f4f5;
-
-  --color-select: #ffffff;
-  --color-select-soft: #27272a;
-  --color-active: #ffffff;
-  --color-on-active: #000000;
-  --color-danger: #ff6b6b;
-  --color-danger-soft: #3a1e22;
-  --color-warn: #e9aa3c;
-  --color-ok: #4cc583;
-
-  --shadow-chip: 0 1px 2px rgba(0, 0, 0, 0.5);
-  --shadow-float: 0 4px 16px rgba(0, 0, 0, 0.6);
-  --shadow-menu: 0 14px 36px rgba(0, 0, 0, 0.7);
-  --shadow-dialog: 0 22px 56px rgba(0, 0, 0, 0.75);
+  --ow-danger: #ff6b6b;
+  --ow-danger-soft: #3a1e22;
+  --ow-warn: #e9aa3c;
+  --ow-ok: #4cc583;
+  --ow-shadow-chip: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --ow-shadow-float: 0 4px 16px rgba(0, 0, 0, 0.6);
+  --ow-shadow-menu: 0 14px 36px rgba(0, 0, 0, 0.7);
+  --ow-shadow-dialog: 0 22px 56px rgba(0, 0, 0, 0.75);
 }
 
-/* The dark stage board previews sit on, in both themes, with a faint grid like the PCB canvas's. */
+/* Dark: graphite with lavender. */
+:root[data-theme="dark"] {
+  --ow-bg: #0b0c0f;
+  --ow-bg-2: #101217;
+  --ow-surface: #14161c;
+  --ow-surface-2: #1b1e26;
+  --ow-raised: #252935;
+  --ow-hover: #1a1d24;
+  --ow-field: #0b0c0f;
+  --ow-line: rgba(255, 255, 255, 0.08);
+  --ow-line-2: rgba(255, 255, 255, 0.16);
+  --ow-ink: #eceef3;
+  --ow-ink-2: #9399a6;
+  --ow-ink-3: #5d6370;
+  --ow-accent: #b9a6ff;
+  --ow-accent-ink: #0b0c0f;
+  --ow-accent-soft: rgba(185, 166, 255, 0.14);
+  --ow-glow: rgba(185, 166, 255, 0.45);
+  --ow-phosphor: #cbbdff;
+  --ow-hot: #b9a6ff;
+  --ow-hot-ink: #0b0c0f;
+  --ow-case: #181b22;
+  --ow-case-2: #111318;
+  --ow-case-hi: #2a2e38;
+  --ow-case-lo: #040506;
+}
+
+/* Solder Mask: green FR-4 and gold. */
+:root[data-theme="solder"] {
+  --ow-bg: #092821;
+  --ow-bg-2: #0b2f27;
+  --ow-surface: #0e362d;
+  --ow-surface-2: #124036;
+  --ow-raised: #185244;
+  --ow-hover: #10392f;
+  --ow-field: #072019;
+  --ow-line: rgba(230, 181, 86, 0.14);
+  --ow-line-2: rgba(230, 181, 86, 0.3);
+  --ow-ink: #f3e9d2;
+  --ow-ink-2: #a9bfae;
+  --ow-ink-3: #6f8b7c;
+  --ow-accent: #e6b556;
+  --ow-accent-ink: #092821;
+  --ow-accent-soft: rgba(230, 181, 86, 0.14);
+  --ow-glow: rgba(230, 181, 86, 0.5);
+  --ow-phosphor: #ffd88a;
+  --ow-hot: #e6b556;
+  --ow-hot-ink: #092821;
+  --ow-case: #0f3a30;
+  --ow-case-2: #0a2c24;
+  --ow-case-hi: #1d5547;
+  --ow-case-lo: #03130e;
+}
+
+/* Blueprint: the drafting table. */
+:root[data-theme="blueprint"] {
+  --ow-bg: #0f2a55;
+  --ow-bg-2: #11305f;
+  --ow-surface: #143668;
+  --ow-surface-2: #193f77;
+  --ow-raised: #204b8a;
+  --ow-hover: #173a6e;
+  --ow-field: #0c2349;
+  --ow-line: rgba(173, 214, 255, 0.16);
+  --ow-line-2: rgba(173, 214, 255, 0.32);
+  --ow-ink: #eaf3ff;
+  --ow-ink-2: #a9c2e6;
+  --ow-ink-3: #6f8cb8;
+  --ow-accent: #6dc0fa;
+  --ow-accent-ink: #0b2148;
+  --ow-accent-soft: rgba(109, 192, 250, 0.16);
+  --ow-glow: rgba(109, 192, 250, 0.5);
+  --ow-phosphor: #a8dcff;
+  --ow-hot: #6dc0fa;
+  --ow-hot-ink: #0b2148;
+  --ow-case: #143769;
+  --ow-case-2: #102d59;
+  --ow-case-hi: #2a5899;
+  --ow-case-lo: #071733;
+}
+
+/* Powered On: live signal. */
+:root[data-theme="powered"] {
+  --ow-bg: #0c0e12;
+  --ow-bg-2: #0f1217;
+  --ow-surface: #12161c;
+  --ow-surface-2: #171c24;
+  --ow-raised: #212833;
+  --ow-hover: #151a21;
+  --ow-field: #090b0e;
+  --ow-line: rgba(42, 223, 195, 0.12);
+  --ow-line-2: rgba(42, 223, 195, 0.28);
+  --ow-ink: #e6fffb;
+  --ow-ink-2: #86a29e;
+  --ow-ink-3: #4f6662;
+  --ow-accent: #2adfc3;
+  --ow-accent-ink: #04110f;
+  --ow-accent-soft: rgba(42, 223, 195, 0.12);
+  --ow-glow: rgba(42, 223, 195, 0.6);
+  --ow-phosphor: #7dffea;
+  --ow-hot: #2adfc3;
+  --ow-hot-ink: #04110f;
+  --ow-case: #151a21;
+  --ow-case-2: #0e1116;
+  --ow-case-hi: #262e3a;
+  --ow-case-lo: #030405;
+}
+
+/* A theme change spreads out from where it was picked, as on the website. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: ow-theme-reveal 0.75s cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+@keyframes ow-theme-reveal {
+  from {
+    clip-path: circle(0px at var(--reveal-x, 50%) var(--reveal-y, 50%));
+  }
+  to {
+    clip-path: circle(var(--reveal-r, 150vmax) at var(--reveal-x, 50%) var(--reveal-y, 50%));
+  }
+}
+
+/* The dark stage board previews sit on, in every finish, with a faint grid like the PCB canvas's and a breath of the finish's colour. */
 .studio {
   background:
     radial-gradient(circle, rgb(255 255 255 / 0.08) 0.75px, transparent 1.25px) center / 14px 14px,
-    radial-gradient(120% 90% at 50% 35%, #18181b 0%, #000000 100%);
+    radial-gradient(120% 90% at 50% 35%, color-mix(in srgb, var(--ow-hot) 10%, #16171b) 0%, #000000 100%);
+}
+
+/* The website's stamped label: technical face, spaced capitals. */
+.ow-label {
+  font-family: var(--font-tech);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 10.5px;
 }
 
 /* Designators, net names and coordinates. */
@@ -247,4 +407,769 @@
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Holographic sheen on the floppies, as on the website. */
+.ow-holo {
+  background: linear-gradient(115deg, transparent 20%, rgba(255, 120, 255, 0.16) 35%, rgba(120, 220, 255, 0.18) 45%, rgba(255, 255, 255, 0.22) 50%, rgba(140, 255, 200, 0.14) 58%, transparent 75%);
+  background-size: 250% 250%;
+  mix-blend-mode: screen;
+  animation: ow-holo 6s ease-in-out infinite;
+}
+@keyframes ow-holo {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* ───────────────────────── The console (pages/Dashboard.tsx) ─────────────────────────
+   The desk and every control on it keep one look whatever the finish: aged cream plastic, dark
+   outlines, olive / red / mustard keys and green read-outs, on a green cutting mat under a desk
+   lamp. Only the picture on the monitor follows the finish (.ow-crt below). */
+
+.ow-console {
+  --case: #d6d3c6;
+  --case-hi: #efece1;
+  --case-lo: #a8a493;
+  --case-dk: #858170;
+  --edge: #2f322f;
+  --label: #33372f;
+  --label-2: #5f6355;
+  --red: #c8392f;
+  --red-dk: #87231c;
+  --green: #5d7a3a;
+  --green-dk: #3a4f22;
+  --blue: #3d6a8a;
+  --blue-dk: #26445a;
+  --yellow: #d9a93a;
+  --yellow-dk: #8f6c1c;
+  --lcd-bg: #0f1510;
+  --lcd: #9ef0a8;
+  --led: #ff4a3d;
+  /* Film grain for the plastic and paper. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* The self-healing cutting mat. */
+  --mat: #14211c;
+  --mat-line: rgba(176, 214, 190, 0.06);
+  --mat-major: rgba(176, 214, 190, 0.13);
+  --mat-cell: 18px;
+  color: var(--label);
+  position: relative;
+  isolation: isolate;
+  /* A fine line every cell, a brighter one every fifth, as a cutting mat is ruled. It scrolls with the page. */
+  background:
+    linear-gradient(90deg, var(--mat-major) 1px, transparent 1px) 0 0 / calc(var(--mat-cell) * 5) calc(var(--mat-cell) * 5),
+    linear-gradient(0deg, var(--mat-major) 1px, transparent 1px) 0 0 / calc(var(--mat-cell) * 5) calc(var(--mat-cell) * 5),
+    linear-gradient(90deg, var(--mat-line) 1px, transparent 1px) 0 0 / var(--mat-cell) var(--mat-cell),
+    linear-gradient(0deg, var(--mat-line) 1px, transparent 1px) 0 0 / var(--mat-cell) var(--mat-cell),
+    var(--mat);
+  background-attachment: local;
+}
+
+/*
+  The lamp's light: a warm pool over the monitor, falling to dark at the edges of the room. It stays
+  put while the page scrolls and breathes slowly; the lamp itself is drawn in the corner (.ow-lamp).
+*/
+.ow-console::before,
+.ow-console::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.ow-console::before {
+  background:
+    radial-gradient(48% 52% at 56% 36%, rgba(255, 214, 150, 0.2), rgba(255, 214, 150, 0.07) 45%, transparent 72%),
+    radial-gradient(115% 95% at 54% 36%, transparent 38%, rgba(0, 0, 0, 0.5) 80%, rgba(0, 0, 0, 0.78) 100%);
+  animation: ow-lamp-on 1.6s steps(1) both, ow-lamp-breathe 8s ease-in-out 1.6s infinite;
+}
+/* A second, softer pool that sways a little, as the shade does. */
+.ow-console::after {
+  background: radial-gradient(30% 34% at 52% 40%, rgba(255, 226, 170, 0.08), transparent 70%);
+  animation: ow-sway 14s ease-in-out infinite alternate;
+}
+@layer base {
+  .ow-console > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+@keyframes ow-lamp-on {
+  0% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  16% {
+    opacity: 0.1;
+  }
+  24% {
+    opacity: 0.9;
+  }
+  30% {
+    opacity: 0.35;
+  }
+  40%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes ow-lamp-breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.84;
+  }
+}
+@keyframes ow-sway {
+  from {
+    transform: translateX(-10%);
+  }
+  to {
+    transform: translateX(10%);
+  }
+}
+
+/* The lamp in the top corner: an arm, a shade and the beam it throws. */
+.ow-lamp {
+  position: absolute;
+  top: -8px;
+  right: 0;
+  width: 300px;
+  height: 200px;
+  pointer-events: none;
+  z-index: 2;
+}
+.ow-lamp-beam {
+  position: absolute;
+  top: 70px;
+  right: 92px;
+  width: 760px;
+  height: 640px;
+  transform-origin: 100% 0;
+  transform: rotate(18deg);
+  background: conic-gradient(from 222deg at 100% 0%, transparent 0deg, rgba(255, 218, 160, 0.16) 14deg, rgba(255, 218, 160, 0.06) 34deg, transparent 52deg);
+  -webkit-mask: radial-gradient(100% 100% at 100% 0%, black 30%, transparent 85%);
+  mask: radial-gradient(100% 100% at 100% 0%, black 30%, transparent 85%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 1;
+  animation: ow-lamp-on 1.6s steps(1) both, ow-lamp-breathe 8s ease-in-out 1.6s infinite;
+}
+.ow-lamp-bulb {
+  animation: ow-lamp-on 1.6s steps(1) both, ow-lamp-breathe 8s ease-in-out 1.6s infinite;
+}
+
+/* Small stamped labels on the plastic, in a pixel face. */
+.ow-px {
+  font-family: "Silkscreen", var(--font-tech);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 11px;
+  line-height: 1.05;
+}
+/* The read-outs' face. */
+.ow-vt {
+  font-family: "VT323", var(--font-mono);
+  letter-spacing: 0.03em;
+}
+
+/* Aged plastic: grain, a faint yellowing at the edges, an inner bevel, and a soft contact shadow on the desk. */
+.ow-plastic {
+  background-color: var(--case);
+  background-image: var(--grain), radial-gradient(130% 120% at 50% 40%, transparent 55%, rgba(170, 140, 70, 0.22) 100%);
+  background-blend-mode: soft-light, normal;
+}
+.ow-mod {
+  position: relative;
+  border: 2px solid var(--edge);
+  border-radius: 7px;
+  box-shadow:
+    inset 2px 2px 0 var(--case-hi),
+    inset -2px -2px 0 var(--case-lo),
+    inset 0 0 0 4px rgba(255, 255, 255, 0.06),
+    2px 3px 0 rgba(0, 0, 0, 0.35),
+    0 22px 26px -12px rgba(0, 0, 0, 0.75),
+    0 6px 10px rgba(0, 0, 0, 0.25);
+}
+/* A sunken well inside a module. */
+.ow-well {
+  background: var(--case-lo);
+  border: 2px solid var(--edge);
+  border-radius: 4px;
+  box-shadow:
+    inset 2px 2px 0 var(--case-dk),
+    inset -2px -2px 0 var(--case-hi);
+}
+.ow-screw {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 30%, #d9d6cb, #8d8a7c);
+  border: 1.5px solid var(--edge);
+}
+.ow-screw::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  top: 50%;
+  height: 1.5px;
+  margin-top: -0.75px;
+  background: var(--edge);
+  transform: rotate(-40deg);
+}
+/* A few scuffs on a surface: faint pale scratches and a dark rub. */
+.ow-scuffs::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(-28deg, transparent 47%, rgba(255, 255, 255, 0.35) 48%, transparent 49.2%) 8% 82% / 46px 14px no-repeat,
+    linear-gradient(-22deg, transparent 47%, rgba(255, 255, 255, 0.25) 48%, transparent 49%) 14% 88% / 30px 10px no-repeat,
+    linear-gradient(15deg, transparent 47%, rgba(60, 50, 30, 0.18) 48%, transparent 50%) 93% 12% / 40px 12px no-repeat,
+    radial-gradient(closest-side, rgba(70, 60, 40, 0.12), transparent) 88% 90% / 50px 16px no-repeat;
+}
+/* Ventilation slots. */
+.ow-vents {
+  background: repeating-linear-gradient(90deg, #1d201d 0 3px, transparent 3px 7px);
+  border-radius: 2px;
+  box-shadow: 0 1px 0 var(--case-hi);
+}
+/* The silver maker's sticker. */
+.ow-sticker {
+  background: linear-gradient(135deg, #e9e9e4, #b9bab3 45%, #e3e3dc 60%, #a7a8a1);
+  color: #2b2d2a;
+  border: 1px solid #6f716b;
+  border-radius: 3px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* A key. Colours: plain (plastic), red, green (olive), blue, yellow (mustard). Pressed, it goes down 2px onto a smaller shadow. */
+.ow-key {
+  --k: var(--case-hi);
+  --k-dk: var(--case-dk);
+  --k-ink: var(--label);
+  position: relative;
+  background: var(--k);
+  color: var(--k-ink);
+  border: 2px solid var(--edge);
+  border-radius: 5px;
+  box-shadow:
+    inset 2px 2px 0 color-mix(in srgb, white 32%, var(--k)),
+    inset -2px -3px 0 var(--k-dk),
+    0 3px 0 var(--edge),
+    0 5px 6px rgba(0, 0, 0, 0.3);
+  transition:
+    transform 60ms ease-out,
+    box-shadow 60ms ease-out,
+    filter 120ms;
+}
+.ow-key:hover {
+  filter: brightness(1.06);
+}
+.ow-key:active,
+.ow-key[aria-pressed="true"] {
+  transform: translateY(2px);
+  box-shadow:
+    inset 2px 2px 0 color-mix(in srgb, black 10%, var(--k)),
+    inset -1px -1px 0 var(--k-dk),
+    0 1px 0 var(--edge),
+    0 2px 2px rgba(0, 0, 0, 0.25);
+}
+.ow-key:disabled {
+  opacity: 0.55;
+  filter: none;
+}
+.ow-key.red {
+  --k: var(--red);
+  --k-dk: var(--red-dk);
+  --k-ink: #fff6ea;
+}
+.ow-key.green {
+  --k: var(--green);
+  --k-dk: var(--green-dk);
+  --k-ink: #f3f0de;
+}
+.ow-key.blue {
+  --k: var(--blue);
+  --k-dk: var(--blue-dk);
+  --k-ink: #eef2ee;
+}
+.ow-key.yellow {
+  --k: var(--yellow);
+  --k-dk: var(--yellow-dk);
+  --k-ink: #2b2410;
+}
+
+/* The big red button in its dark collar. */
+.ow-big {
+  position: relative;
+  border-radius: 999px;
+  background: var(--edge);
+  box-shadow:
+    inset 0 0 0 4px #1b1d1b,
+    0 10px 14px -6px rgba(0, 0, 0, 0.6);
+}
+.ow-big-cap {
+  position: absolute;
+  inset: 11%;
+  border-radius: 999px;
+  color: #fff6ea;
+  background: radial-gradient(circle at 38% 30%, #ff9a86 0 8%, var(--red) 32%, #9c2a22 100%);
+  border: 2px solid #521510;
+  box-shadow:
+    0 6px 0 var(--red-dk),
+    0 6px 0 2px #521510,
+    0 10px 12px rgba(0, 0, 0, 0.45);
+  transition:
+    transform 70ms ease-out,
+    box-shadow 70ms ease-out;
+}
+.ow-big:hover .ow-big-cap {
+  filter: brightness(1.06);
+}
+.ow-big:active .ow-big-cap {
+  transform: translateY(4px);
+  box-shadow:
+    0 2px 0 var(--red-dk),
+    0 2px 0 2px #521510,
+    0 3px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* An LED: a dark lens off, lit when on. */
+.ow-led {
+  --on: var(--led);
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  border: 1.5px solid var(--edge);
+  background: color-mix(in srgb, var(--on) 22%, #2a2d2a);
+  transition:
+    background 120ms,
+    box-shadow 120ms;
+}
+.ow-led.is-on {
+  background: radial-gradient(circle at 40% 35%, color-mix(in srgb, var(--on) 45%, white), var(--on) 65%);
+  box-shadow:
+    0 0 6px var(--on),
+    0 0 14px color-mix(in srgb, var(--on) 55%, transparent);
+}
+.ow-led.green {
+  --on: #5dff7e;
+}
+.ow-led.yellow {
+  --on: #ffc83a;
+}
+.ow-led.blink {
+  animation: ow-led-blink 0.18s steps(1) 5;
+}
+.ow-led.blinking {
+  animation: ow-led-blink 0.9s steps(1) infinite;
+}
+.ow-led.breathe {
+  animation: ow-led-breathe 2.6s ease-in-out infinite;
+}
+@keyframes ow-led-blink {
+  50% {
+    background: color-mix(in srgb, var(--on) 22%, #2a2d2a);
+    box-shadow: none;
+  }
+}
+@keyframes ow-led-breathe {
+  50% {
+    box-shadow:
+      0 0 3px var(--on),
+      0 0 6px color-mix(in srgb, var(--on) 30%, transparent);
+    filter: brightness(0.8);
+  }
+}
+
+/* A green read-out. */
+.ow-lcd {
+  background: var(--lcd-bg);
+  color: var(--lcd);
+  border: 2px solid var(--edge);
+  border-radius: 4px;
+  text-shadow: 0 0 6px color-mix(in srgb, var(--lcd) 60%, transparent);
+  box-shadow:
+    inset 0 0 0 2px #000,
+    inset 0 0 18px rgba(0, 0, 0, 0.9);
+}
+.ow-lcd input {
+  background: transparent;
+  color: var(--lcd);
+  outline: none;
+  caret-color: var(--lcd);
+}
+.ow-lcd input::placeholder {
+  color: color-mix(in srgb, var(--lcd) 42%, transparent);
+}
+
+/* The tuner's dial: ticks, and a needle that slides to the station. */
+.ow-dial {
+  background:
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--lcd) 55%, transparent) 0 1px, transparent 1px 10px) 0 100% / 100% 7px no-repeat,
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--lcd) 85%, transparent) 0 2px, transparent 2px 50px) 0 100% / 100% 12px no-repeat,
+    var(--lcd-bg);
+}
+.ow-needle {
+  transition: left 260ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+/* A rocker switch. */
+.ow-rocker {
+  background: var(--edge);
+  border-radius: 4px;
+  padding: 3px;
+}
+.ow-rocker > span {
+  transition: transform 140ms cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+
+/* Things on the wall. */
+.ow-paper {
+  background-color: #ebe5d3;
+  background-image: var(--grain);
+  background-blend-mode: soft-light;
+  color: #34342f;
+  border: 2px solid #4a4a43;
+  box-shadow:
+    3px 4px 0 rgba(0, 0, 0, 0.3),
+    0 16px 22px -10px rgba(0, 0, 0, 0.7);
+}
+.ow-sticky {
+  background-color: #e8c84e;
+  background-image: var(--grain);
+  background-blend-mode: soft-light;
+  color: #352d10;
+  border: 2px solid #6b5a16;
+  box-shadow:
+    3px 4px 0 rgba(0, 0, 0, 0.3),
+    0 16px 22px -10px rgba(0, 0, 0, 0.7);
+}
+
+/* The monitor: an aged plastic housing around the tube. */
+.ow-monitor {
+  border: 2px solid var(--edge);
+  border-radius: 16px;
+  box-shadow:
+    inset 3px 3px 0 var(--case-hi),
+    inset -3px -3px 0 var(--case-lo),
+    inset 0 0 50px rgba(170, 140, 70, 0.22),
+    3px 4px 0 rgba(0, 0, 0, 0.35),
+    0 34px 40px -18px rgba(0, 0, 0, 0.8);
+}
+.ow-tube-ring {
+  background: #1a1c1a;
+  border: 2px solid var(--edge);
+  border-radius: 26px / 30px;
+  box-shadow:
+    inset 0 0 0 3px #2b2e2b,
+    inset 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+/*
+  The tube. Its picture is the finish: a dark glass glowing in the finish's phosphor (the Light
+  finish is a pale LCD with dark pixels instead). One phosphor colour for text, with cream for
+  highlights; one monospaced face throughout. The editor's own tokens are redeclared here.
+*/
+.ow-crt {
+  --screen-bg: var(--ow-bg);
+  --screen-hi: #f6f0da;
+  --signal-blend: lighter;
+  --color-paper: var(--screen-bg);
+  --color-surface: color-mix(in srgb, var(--ow-phosphor) 6%, var(--screen-bg));
+  --color-chrome: color-mix(in srgb, var(--ow-phosphor) 8%, var(--screen-bg));
+  --color-chrome-2: color-mix(in srgb, var(--ow-phosphor) 14%, var(--screen-bg));
+  --color-raised: color-mix(in srgb, var(--ow-phosphor) 20%, var(--screen-bg));
+  --color-hover: color-mix(in srgb, var(--ow-phosphor) 10%, var(--screen-bg));
+  --color-field: color-mix(in srgb, black 30%, var(--screen-bg));
+  --color-line: color-mix(in srgb, var(--ow-phosphor) 20%, transparent);
+  --color-line-2: color-mix(in srgb, var(--ow-phosphor) 36%, transparent);
+  --color-ink: color-mix(in srgb, var(--ow-phosphor) 88%, white);
+  --color-ink-2: color-mix(in srgb, var(--ow-phosphor) 80%, var(--screen-bg));
+  --color-ink-3: color-mix(in srgb, var(--ow-phosphor) 66%, var(--screen-bg));
+  --color-brand: var(--ow-phosphor);
+  --color-on-brand: var(--screen-bg);
+  --color-brand-soft: color-mix(in srgb, var(--ow-phosphor) 15%, transparent);
+  --color-select: var(--ow-phosphor);
+  --color-select-soft: color-mix(in srgb, var(--ow-phosphor) 22%, transparent);
+  --shadow-float: 0 0 0 1px color-mix(in srgb, var(--ow-phosphor) 40%, transparent), 0 0 24px -6px var(--ow-glow);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  text-shadow: 0 0 6px color-mix(in srgb, var(--ow-phosphor) 38%, transparent);
+  background: radial-gradient(120% 100% at 50% 40%, color-mix(in srgb, var(--ow-phosphor) 7%, var(--screen-bg)) 0%, var(--screen-bg) 75%);
+  border-radius: 22px / 28px;
+}
+/* The Light finish: a pale olive LCD with dark pixels, as on an old handset. */
+:root[data-theme="light"] .ow-crt {
+  --screen-bg: #c3c8aa;
+  --ow-phosphor: #26301d;
+  --screen-hi: #0e1209;
+  --signal-blend: multiply;
+  --color-surface: #b7bd9c;
+  --color-chrome: #b9be9f;
+  --color-chrome-2: #abb18f;
+  --color-raised: #d1d5bc;
+  --color-hover: #b4ba98;
+  --color-field: #d2d6bd;
+  --color-ink: #1c2416;
+  --color-ink-2: #34402a;
+  --color-ink-3: #4b573f;
+  --color-on-brand: #d2d6bd;
+  text-shadow: 1px 1px 0 rgba(30, 40, 20, 0.12);
+}
+/* The tube's content sits above the signal and below the glass. */
+.ow-crt > * {
+  position: relative;
+  z-index: 1;
+}
+.ow-crt > canvas {
+  position: absolute;
+  z-index: 0;
+}
+.ow-crt .ow-hi {
+  color: var(--screen-hi);
+}
+/* The glass, only with CRT effects on: scanlines (about 6%), a soft vignette in the corners, a glare, and a barely-there brightness drift. */
+.ow-crt[data-fx="on"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  background: repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.065) 0 1px, transparent 1px 3px);
+  animation: ow-drift 7s ease-in-out infinite;
+}
+.ow-crt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 21;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    radial-gradient(135% 125% at 50% 50%, transparent 62%, rgba(0, 0, 0, 0.38) 100%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.07) 0%, transparent 24%);
+  box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.35);
+}
+@keyframes ow-drift {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+.ow-crt[data-fx="on"] {
+  animation: ow-bright 9s ease-in-out infinite;
+}
+@keyframes ow-bright {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.025);
+  }
+}
+/* The handset-style status line and soft-key bar on the screen. */
+.ow-softkeys {
+  border-top: 1px solid var(--color-line);
+}
+.ow-cloud {
+  image-rendering: pixelated;
+}
+
+/* The tube warming up when the page opens. */
+.ow-power-on {
+  animation: ow-power-on 650ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes ow-power-on {
+  0% {
+    transform: scale(1, 0.004);
+    filter: brightness(4);
+    opacity: 0.2;
+  }
+  45% {
+    transform: scale(1, 0.004);
+    filter: brightness(4);
+    opacity: 1;
+  }
+  70% {
+    transform: scale(1, 1.02);
+    filter: brightness(1.5);
+  }
+  100% {
+    transform: none;
+    filter: none;
+  }
+}
+/* A channel change: the picture rolls into place under a burst of static (or just fades, with CRT effects off). */
+.ow-roll {
+  animation: ow-roll 360ms cubic-bezier(0.25, 0.9, 0.3, 1) both;
+}
+@keyframes ow-roll {
+  0% {
+    transform: translateY(-22%);
+    filter: brightness(1.8) blur(1px);
+    opacity: 0.4;
+  }
+  35% {
+    transform: translateY(6%);
+    opacity: 1;
+  }
+  60% {
+    transform: translateY(-2%);
+  }
+  100% {
+    transform: none;
+    filter: none;
+  }
+}
+.ow-fade {
+  animation: fade-in 160ms ease-out both;
+}
+.ow-burst {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0 1px, transparent 1px 2px),
+    var(--grain);
+  background-size:
+    auto,
+    120px 120px;
+  mix-blend-mode: screen;
+  animation: ow-burst 380ms steps(6) both;
+}
+@keyframes ow-burst {
+  0% {
+    opacity: 0.9;
+    background-position:
+      0 0,
+      0 0;
+  }
+  50% {
+    opacity: 0.5;
+    background-position:
+      0 3px,
+      37px 61px;
+  }
+  100% {
+    opacity: 0;
+    background-position:
+      0 0,
+      73px 19px;
+  }
+}
+
+/* A floppy going into the drive. */
+.ow-insert {
+  animation: ow-insert 380ms cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+@keyframes ow-insert {
+  from {
+    transform: translateY(-16px);
+    opacity: 0;
+  }
+}
+
+/* The connecting buffer before a new design. */
+.ow-buffer {
+  animation: fade-in 120ms ease-out both;
+}
+.ow-buffer-tube {
+  animation: ow-power-on 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.ow-buffer.is-leaving .ow-buffer-tube {
+  animation: ow-power-off 300ms cubic-bezier(0.6, 0, 0.8, 0.2) both;
+}
+@keyframes ow-power-off {
+  0% {
+    transform: none;
+    filter: none;
+  }
+  60% {
+    transform: scale(1, 0.006);
+    filter: brightness(3);
+  }
+  100% {
+    transform: scale(0, 0.006);
+    filter: brightness(5);
+    opacity: 0;
+  }
+}
+.ow-logo-in {
+  animation: ow-logo-in 440ms steps(8) both;
+}
+@keyframes ow-logo-in {
+  0% {
+    opacity: 0;
+    transform: scale(1.25);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+.ow-cursor::after {
+  content: "_";
+  animation: ow-cursor 1s steps(1) infinite;
+}
+@keyframes ow-cursor {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ow-console::before,
+  .ow-console::after,
+  .ow-lamp-beam,
+  .ow-lamp-bulb,
+  .ow-crt,
+  .ow-crt::before,
+  .ow-led {
+    animation: none !important;
+  }
+}
+
+/* On the pale LCD the static darkens instead of lighting up. */
+:root[data-theme="light"] .ow-burst {
+  background:
+    repeating-linear-gradient(180deg, rgba(20, 28, 14, 0.16) 0 1px, transparent 1px 2px),
+    var(--grain);
+  background-size:
+    auto,
+    120px 120px;
+  mix-blend-mode: multiply;
+}
+
+/* Panels on the screen are a little see-through, so the signal glows behind them. */
+.ow-crt {
+  --color-surface: color-mix(in srgb, color-mix(in srgb, var(--ow-phosphor) 6%, var(--screen-bg)) 72%, transparent);
+}
+:root[data-theme="light"] .ow-crt {
+  --color-surface: rgba(183, 189, 156, 0.72);
 }

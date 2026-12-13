@@ -21,7 +21,7 @@ export function EditorSkeleton() {
       <header className="flex h-12 shrink-0 items-center gap-3 border-b border-line bg-surface px-2.5">
         <div className="flex min-w-0 flex-1 items-center gap-1.5">
           <span className="flex h-8 shrink-0 items-center px-1.5 text-ink">
-            <OpenwellMark className="h-[18px] w-[22px]" />
+            <OpenwellMark className="size-[22px]" />
           </span>
           <span className="mx-1 h-4 w-px shrink-0 bg-line" />
           <Bone className="h-4 w-32 min-w-0" />

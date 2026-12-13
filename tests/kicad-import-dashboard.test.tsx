@@ -37,31 +37,23 @@ const drop = (files: File[]) => {
 }
 
 describe("the editor's dashboard", () => {
-  it("has one Import menu offering a project file, KiCad, Altium and EAGLE, each opening the picker on its own files", () => {
+  it("has an import key each for a project file, KiCad, Altium and EAGLE, each opening the picker on its own files", () => {
     act(() => root.render(<Dashboard storage={fakeStorage().storage} />))
-    const importButton = [...host.querySelectorAll("button")].find((b) => b.textContent?.trim() === "Import")!
-    expect(importButton.getAttribute("aria-haspopup")).toBe("menu")
-    expect([...host.querySelectorAll("button")].some((b) => b.textContent?.includes("Import KiCad"))).toBe(false)
-    act(() => importButton.click())
-    const items = [...host.querySelectorAll('[role="menuitem"]')]
-    expect(items.map((i) => i.querySelector("span span")?.textContent)).toEqual(["Openwell Labs project", "KiCad", "Altium Designer", "EAGLE"])
+    const key = (label: string) => host.querySelector<HTMLButtonElement>(`button[aria-label="${label}"]`)!
+    expect(key("Import an Openwell Labs project file")).not.toBeNull()
     const input = host.querySelector<HTMLInputElement>('input[aria-label="Design files"]')!
     expect(input.multiple).toBe(true)
     const clicked = vi.spyOn(input, "click").mockImplementation(() => {})
     const pick = (label: string) => {
-      act(() => importButton.click())
-      const item = [...host.querySelectorAll<HTMLButtonElement>('[role="menuitem"]')].find((i) => i.querySelector("span span")?.textContent === label)!
-      act(() => item.click())
+      act(() => key(label).click())
       return input.accept
     }
-    act(() => importButton.click())
-    expect(pick("Altium Designer")).toBe(".PrjPcb,.PcbDoc,.SchDoc,.zip")
-    expect(pick("EAGLE")).toBe(".brd,.sch,.zip")
-    const kicad = pick("KiCad")
+    expect(pick("Import from Altium")).toBe(".PrjPcb,.PcbDoc,.SchDoc,.zip")
+    expect(pick("Import from EAGLE")).toBe(".brd,.sch,.zip")
+    const kicad = pick("Import from KiCad")
     expect(kicad).toContain(".kicad_pcb")
     expect(kicad).toContain(".zip")
     expect(clicked).toHaveBeenCalledTimes(3)
-    expect(host.querySelector('[role="menu"]')).toBeNull()
   })
 
   it("a dropped .json goes to the project file import, as before", () => {
