@@ -89,7 +89,7 @@ describe("the library panel's built-in parts", () => {
     render()
     type(byLabel<HTMLInputElement>("Search parts")!, "ne555")
     expect(text()).toContain('Can\'t find "ne555"?')
-    expect(button("Create it with Sakura")).toBeTruthy()
+    expect(button("Create it with Openwell")).toBeTruthy()
     expect(button("Import KiCad files")).toBeTruthy()
     expect(text()).toMatch(/basic parts first, then in our parts database .*, then at LCSC/)
   })

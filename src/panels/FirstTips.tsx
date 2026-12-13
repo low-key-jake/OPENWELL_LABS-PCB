@@ -42,16 +42,16 @@ const TIPS: Tip[] = [
     targets: [{ selector: '[data-tip="wire"]', side: "bottom" }],
   },
   {
-    title: "Ask Sakura",
+    title: "Chat with Openwell",
     body: (
       <>
-        Describe what you&apos;re building. Sakura picks real parts, wires the schematic, and lays out and routes the board. <Kbd>⌃L</Kbd> opens it.
+        Describe what you&apos;re building. Openwell picks real parts, wires the schematic, and lays out and routes the board. <Kbd>⌃L</Kbd> opens it.
       </>
     ),
-    // The pill while Sakura is closed; its panel while open.
+    // The pill while Openwell is closed; its panel while open.
     targets: [
       { selector: '[data-tip="sakura"]', side: "top", round: true },
-      { selector: 'aside[aria-label="Sakura"]', side: "right" },
+      { selector: 'aside[aria-label="Chat with Openwell"]', side: "right" },
     ],
   },
 ]
@@ -173,7 +173,7 @@ function TipCard({ step, area }: { step: number; area: RefObject<HTMLElement | n
             <button
               type="button"
               onClick={() => (last ? tipsApi.close() : tipsApi.go(step + 1))}
-              className="h-7 rounded-[var(--radius-ctl)] bg-brand px-3 text-[12.5px] font-medium text-white transition-colors hover:bg-brand/90"
+              className="h-7 rounded-[var(--radius-ctl)] bg-brand px-3 text-[12.5px] font-medium text-on-brand transition-colors hover:bg-brand/90"
             >
               {last ? "Done" : "Next"}
             </button>

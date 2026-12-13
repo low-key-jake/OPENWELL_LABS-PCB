@@ -21,6 +21,8 @@ playwright-report
 *.local
 .env
 .env.*
+.openrouter_keys.json
+.vercel
 
 # Editor directories and files
 .vscode/*
@@ -38,3 +40,4 @@ playwright-report
 .context/
 .cursor/
 .aider*
+.env*

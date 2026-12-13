@@ -44,7 +44,7 @@ describe("the editor's dashboard", () => {
     expect([...host.querySelectorAll("button")].some((b) => b.textContent?.includes("Import KiCad"))).toBe(false)
     act(() => importButton.click())
     const items = [...host.querySelectorAll('[role="menuitem"]')]
-    expect(items.map((i) => i.querySelector("span span")?.textContent)).toEqual(["Cherry Blossom project", "KiCad", "Altium Designer", "EAGLE"])
+    expect(items.map((i) => i.querySelector("span span")?.textContent)).toEqual(["Openwell Labs project", "KiCad", "Altium Designer", "EAGLE"])
     const input = host.querySelector<HTMLInputElement>('input[aria-label="Design files"]')!
     expect(input.multiple).toBe(true)
     const clicked = vi.spyOn(input, "click").mockImplementation(() => {})

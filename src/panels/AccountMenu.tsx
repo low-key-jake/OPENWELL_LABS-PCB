@@ -39,7 +39,7 @@ export function AccountMenu() {
   if (!account) return null
   if (account.signIn) {
     return (
-      <button onClick={account.signIn} className="flex h-8 items-center rounded-[var(--radius-ctl)] bg-brand px-3 text-[12.5px] font-[650] text-white transition-[filter] hover:brightness-110">
+      <button onClick={account.signIn} className="flex h-8 items-center rounded-[var(--radius-ctl)] bg-brand px-3 text-[12.5px] font-[650] text-on-brand transition-[filter] hover:brightness-110">
         Sign in
       </button>
     )

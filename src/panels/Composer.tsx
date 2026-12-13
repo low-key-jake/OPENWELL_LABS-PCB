@@ -75,7 +75,7 @@ export const carriesFiles = (data: DataTransfer | null) => !!data && [...data.ty
 
 export function AttachmentChip({ file, onRemove }: { file: AttachmentInfo & { status?: PendingAttachment["status"]; error?: string }; onRemove?: () => void }) {
   const failed = file.status === "error"
-  const why = failed ? file.error : file.note ? `Sakura reads ${file.note}.` : undefined
+  const why = failed ? file.error : file.note ? `Openwell reads ${file.note}.` : undefined
   return (
     <span
       title={why}
@@ -164,7 +164,7 @@ export function Composer({ draft, onDraft, inputRef, pickerRef, files, placehold
         onKeyDown={onKeyDown}
         onPaste={onPaste}
         placeholder={placeholder}
-        aria-label="Message Sakura"
+        aria-label="Message Openwell"
         className="scroll-thin block max-h-40 min-h-10 w-full resize-none bg-transparent px-1 py-0.5 text-[13px] leading-[1.45] text-ink outline-none placeholder:text-ink-2 disabled:cursor-not-allowed"
       />
       <div className="flex items-center gap-0.5">

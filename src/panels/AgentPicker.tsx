@@ -1,10 +1,11 @@
-import { Bot, Brain, Check, ChevronDown, Copy, Plus, Rabbit, RefreshCw, Search, Sparkles, X } from "lucide-react"
+import { Bot, Brain, Check, ChevronDown, Copy, Plus, Rabbit, RefreshCw, Search, X } from "lucide-react"
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react"
 import { agentChoice, agentModelKey, agentSource, SAKURA_AGENT, type AgentChoice, type AgentInfo, type AgentModel } from "../ai/agents"
 import { useUi } from "../store/uiStore"
 import { useDismiss } from "../ui/controls"
 import { onMenuKeyDown } from "../ui/menuKeys"
 import { ClaudeLogo, CursorLogo, OpenAiLogo } from "./assistantLogos"
+import { OpenwellMark } from "../ui/OpenwellBrand"
 
 // Who answers in Sakura's panel, where the host runs agents of the user's own (the desktop app), as
 // T3 Code and Conductor pick them: the agents found on the computer down the side, the picked one's
@@ -17,7 +18,7 @@ export function AgentLogo({ id }: { id: string }): ReactNode {
   if (id.startsWith("claude")) return <ClaudeLogo />
   if (id.startsWith("codex")) return <OpenAiLogo />
   if (id.startsWith("cursor")) return <CursorLogo />
-  if (id === SAKURA_AGENT) return <Sparkles size={13} className="shrink-0 text-brand" aria-hidden />
+  if (id === SAKURA_AGENT) return <OpenwellMark className="h-[11px] w-[13px] text-ink" />
   return <Bot size={13} className="shrink-0 text-ink-2" aria-hidden />
 }
 
@@ -192,8 +193,8 @@ function ModelMenu({ agents, current, choice, disabled }: { agents: AgentInfo[];
     tabs[(at + (e.key === "ArrowDown" ? 1 : -1) + tabs.length) % tabs.length]?.focus()
   }
 
-  const label = current && choice ? choiceLabel(current, choice) : "Sakura"
-  const title = current && choice ? `${current.name}${choice.custom || (choice.model && choice.model.name !== "Default") ? ` · ${label}` : ""}` : "Sakura"
+  const label = current && choice ? choiceLabel(current, choice) : "Openwell"
+  const title = current && choice ? `${current.name}${choice.custom || (choice.model && choice.model.name !== "Default") ? ` · ${label}` : ""}` : "Openwell"
   return (
     // Not `relative`: the window anchors to the message box.
     <div ref={ref} className="min-w-0">
@@ -215,7 +216,7 @@ function ModelMenu({ agents, current, choice, disabled }: { agents: AgentInfo[];
           open ? "bg-chrome-2" : "hover:bg-chrome-2"
         }`}
       >
-        <span className="sr-only">Agent: {current?.name ?? "Sakura"}, model: </span>
+        <span className="sr-only">Agent: {current?.name ?? "Openwell"}, model: </span>
         <AgentLogo id={current?.id ?? SAKURA_AGENT} />
         <span className="truncate">{label}</span>
         <ChevronDown size={11} aria-hidden className={`shrink-0 text-ink-2 transition-transform ${open ? "rotate-180" : ""}`} />
@@ -270,20 +271,20 @@ function ModelMenu({ agents, current, choice, disabled }: { agents: AgentInfo[];
                 aria-selected={!current}
                 tabIndex={shown === SAKURA_AGENT ? 0 : -1}
                 onClick={pickSakura}
-                title="Cherry Blossom's own copilot, on a Cherry Blossom plan"
+                title="Openwell Labs' built-in copilot"
                 className={`flex w-full items-center gap-2 rounded-[6px] px-2 py-1.5 text-left outline-none focus-visible:ring-1 focus-visible:ring-select ${!current ? "bg-surface shadow-chip" : "hover:bg-chrome-2"}`}
               >
                 <AgentLogo id={SAKURA_AGENT} />
                 <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="truncate text-[12.5px] font-medium text-ink">Sakura</span>
-                  <span className="truncate text-[11px] leading-snug text-ink-3">{current ? "On a Cherry Blossom plan" : "In use"}</span>
+                  <span className="truncate text-[12.5px] font-medium text-ink">Openwell</span>
+                  <span className="truncate text-[11px] leading-snug text-ink-3">{current ? "Openwell Labs AI" : "In use"}</span>
                 </span>
               </button>
             </div>
           </div>
           <div id={`${id}-panel`} role="tabpanel" className="flex min-w-0 flex-1 flex-col">
             {!agent ? (
-              <p className="p-3 text-[12px] leading-snug text-ink-2">Sakura is Cherry Blossom&apos;s own copilot, on a Cherry Blossom plan. Pick her on the left; her model is picked beside Send.</p>
+              <p className="p-3 text-[12px] leading-snug text-ink-2">Openwell is Openwell Labs&apos; built-in copilot. Pick it on the left; its model is picked beside Send.</p>
             ) : agent.status !== "ready" ? (
               <AgentStatus agent={agent} />
             ) : (

@@ -90,7 +90,7 @@ function ConnectViaMcp({ prompt, page }: { prompt?: string; page: string }) {
   return (
     <>
       <div className={ROW}>
-        <button type="button" onClick={copy} title="Copy a prompt that connects your coding agent to Cherry Blossom" data-copied={copied || undefined} className={PILL}>
+        <button type="button" onClick={copy} title="Copy a prompt that connects your coding agent to Openwell Labs" data-copied={copied || undefined} className={PILL}>
           {copied
             ? label(<Check size={13} className="shrink-0 text-ok" aria-hidden />, "Paste to your agent")
             : label(<Copy size={13} className="shrink-0 text-ink-3" aria-hidden />, "Connect via MCP")}

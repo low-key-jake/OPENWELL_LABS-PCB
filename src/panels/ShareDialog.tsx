@@ -564,7 +564,7 @@ const listOf = (items: string[]) => (items.length <= 2 ? items.join(" and ") : `
 export function ShareButton({ onClick }: { onClick: () => void }) {
   return (
     <Tooltip label="Share" hint="Invite people by email, or share a link, to work on this board with you">
-      <button onClick={onClick} className="flex h-8 shrink-0 items-center gap-1.5 rounded-[var(--radius-ctl)] bg-brand px-3 text-[12.5px] font-[650] text-white transition-[filter] hover:brightness-110">
+      <button onClick={onClick} className="flex h-8 shrink-0 items-center gap-1.5 rounded-[var(--radius-ctl)] bg-brand px-3 text-[12.5px] font-[650] text-on-brand transition-[filter] hover:brightness-110">
         Share
       </button>
     </Tooltip>

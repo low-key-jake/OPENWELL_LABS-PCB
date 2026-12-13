@@ -8,6 +8,7 @@ import { tipsApi } from "../store/tips"
 import { projectApi, projectStorage, useProjectStore } from "../store/projectStore"
 import { uiApi, useUi, type View } from "../store/uiStore"
 import { IconButton, Segmented } from "../ui/controls"
+import { OpenwellMark, OpenwellWordmark } from "../ui/OpenwellBrand"
 import { Tooltip } from "../ui/Tooltip"
 import { AccountMenu } from "./AccountMenu"
 import { Collaborators, OfflinePill } from "./Collaborators"
@@ -17,13 +18,15 @@ import { ShareButton, ShareDialog } from "./ShareDialog"
 import { ToolsMenu } from "./ToolsMenu"
 
 /** The logo and the name at the top bar's left end, where a click leads back to every project. */
-const BRAND = "flex h-8 shrink-0 items-center gap-1.5 px-1.5 text-[15px] font-[750] tracking-[-0.01em] text-ink"
+const BRAND = "flex h-8 shrink-0 items-center gap-2 px-1.5 text-[15px] font-[750] tracking-[-0.01em] text-ink"
 
 function BrandMark() {
   return (
     <>
-      <img src="/logo.svg" alt="" className="size-5" />
-      <span className="hidden lg:inline">Cherry Blossom</span>
+      <OpenwellMark className="h-[18px] w-[22px]" />
+      <span className="hidden lg:inline">
+        <OpenwellWordmark compact />
+      </span>
     </>
   )
 }

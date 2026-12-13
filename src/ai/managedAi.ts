@@ -10,6 +10,8 @@ export interface ManagedAiHost {
   getAccessToken: () => Promise<string | null | undefined>
   /** The browser's PostHog distinct id, so a refusal joins the user's other events. */
   getDistinctId?: () => string | undefined
+  /** Optional extra request headers supplied by the host (e.g. a user-supplied OpenRouter API key). */
+  getCustomHeaders?: () => Record<string, string>
   /** Origin serving `/api/v1`; the page's own when unset. */
   baseUrl?: string
   /** Leave for sign-in and come back to this page. */
@@ -92,7 +94,7 @@ async function headers(traceId?: string): Promise<Record<string, string>> {
     token = null
   }
   if (!token) throw new ManagedAiError(SIGN_IN, "signin", 401, "not_authenticated")
-  const out: Record<string, string> = { authorization: `Bearer ${token}` }
+  const out: Record<string, string> = { authorization: `Bearer ${token}`, ...(host?.getCustomHeaders?.() ?? {}) }
   if (traceId) out["x-trace-id"] = traceId
   const distinctId = host?.getDistinctId?.()
   if (distinctId) out["x-posthog-distinct-id"] = distinctId

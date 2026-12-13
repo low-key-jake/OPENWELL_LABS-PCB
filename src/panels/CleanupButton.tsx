@@ -19,7 +19,7 @@ import { dropdownOpen } from "../ui/keys"
 
 const TIP_EMPTY = "Nothing to clean up yet: add parts to the sheet first."
 const TIP_FREE = "Group the parts that are in no block into blocks by how they are wired, then tidy the sheet. You see what it will do first, and connections never change."
-const TIP_AI = "Sakura proposes blocks by function, such as USB INPUT, 3.3V POWER and MCU. You confirm the plan before anything changes, then the sheet is tidied."
+const TIP_AI = "Openwell proposes blocks by function, such as USB INPUT, 3.3V POWER and MCU. You confirm the plan before anything changes, then the sheet is tidied."
 
 export function CleanupButton() {
   const status = useAccount((s) => s.status)
@@ -59,7 +59,7 @@ export function CleanupButton() {
   }, [busy, running])
 
   const label = aiStep === "planning" ? "Planning..." : aiStep === "applying" ? "Applying..." : running ? "Cleaning up..." : ai ? "Clean up with AI" : "Clean up"
-  const blocked = viewer ? "You can view this project, not change it." : !anyParts ? TIP_EMPTY : !busy && held ? held : !running && !aiStep && ai && sakuraBusy ? "Sakura is busy: wait for it to finish or stop it first." : null
+  const blocked = viewer ? "You can view this project, not change it." : !anyParts ? TIP_EMPTY : !busy && held ? held : !running && !aiStep && ai && sakuraBusy ? "Openwell is busy: wait for it to finish or stop it first." : null
   const disabled = busy || !!blocked
   const tip = busy ? "Working. Esc stops it and leaves the sheet as it was." : (blocked ?? (ai ? TIP_AI : TIP_FREE))
 
@@ -98,7 +98,7 @@ function CleanupPreview({ plan, proHint }: { plan: CleanupPlan; proHint: boolean
   const hint = (
     <>
       <Sparkles size={12} className="shrink-0 text-brand" />
-      AI version on Pro: Sakura groups by function
+      AI version on Pro: Openwell groups by function
     </>
   )
   return (

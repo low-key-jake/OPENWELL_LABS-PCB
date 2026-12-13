@@ -293,7 +293,7 @@ export function Editor() {
           {/* Sakura lies over the canvas's left side rather than beside it, so opening it moves nothing on the canvas; the right panel does the same on the right. */}
           {copilotOpen && (
             <aside
-              aria-label="Sakura"
+              aria-label="Chat with Openwell"
               className="absolute inset-y-0 left-0 z-40 flex flex-col border-r border-line bg-surface shadow-float"
               style={{ width: drawnCopilot }}
             >
@@ -301,7 +301,7 @@ export function Editor() {
                 <CopilotPanel />
               </Suspense>
               <PanelResizer
-                label="Resize Sakura"
+                label="Resize Openwell"
                 width={drawnCopilot}
                 min={COPILOT_WIDTH.min}
                 max={() => Math.min(COPILOT_WIDTH.max, canvasWidth() - insetRight - MIN_CANVAS)}

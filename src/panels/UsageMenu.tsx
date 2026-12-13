@@ -31,26 +31,56 @@ export function UsageMenu({ account, disabled = false }: { account: MeResponse; 
   )
 }
 
+const OPENROUTER_KEY_STORAGE = "cherryblossom:openrouter:apiKey"
+
+function readStoredOpenRouterKey(): string {
+  try {
+    return localStorage.getItem(OPENROUTER_KEY_STORAGE) ?? ""
+  } catch {
+    return ""
+  }
+}
+
 function Usage({ account }: { account: MeResponse }) {
-  const { plan, limits, usage, credits } = account
+  const { plan, limits, usage, credits, user } = account
   const accountUrl = managedAiHost()?.accountUrl
+  const isLocalOpenRouter = user.id === "local-openrouter"
+  const [apiKeyDraft, setApiKeyDraft] = useState(readStoredOpenRouterKey)
+  const [savedFlag, setSavedFlag] = useState(false)
   // Past the allowance the month keeps counting what gift and bought credits paid for, so
   // the allowance reads full, never over (as the account page has it).
   const included = Math.min(usage.monthlyTokens, limits.monthlyTokens)
   const gift = usage.giftCredits ?? 0
+
+  const saveCustomKey = () => {
+    try {
+      const trimmed = apiKeyDraft.trim()
+      if (trimmed) localStorage.setItem(OPENROUTER_KEY_STORAGE, trimmed)
+      else localStorage.removeItem(OPENROUTER_KEY_STORAGE)
+      setSavedFlag(true)
+      setTimeout(() => setSavedFlag(false), 1800)
+      void useAccount.getState().load(true)
+    } catch {
+      // storage blocked
+    }
+  }
+
   return (
     <div
       role="dialog"
       aria-label="AI usage"
       className="absolute right-2 top-11 z-30 flex w-[272px] max-w-[calc(100%-16px)] flex-col gap-3 rounded-[10px] border border-line bg-surface p-3 shadow-menu"
     >
-      <div className="text-[12.5px] font-[650] text-ink">{plan.name} plan</div>
+      <div className="flex items-center justify-between gap-2">
+        <div className="text-[12.5px] font-[650] text-ink">{plan.name} plan</div>
+        {isLocalOpenRouter && user.name && <span className="text-[11px] text-ink-2">{user.name}</span>}
+      </div>
       <Meter
         label="AI credits this period"
         used={included}
         total={limits.monthlyTokens}
         format={compact}
-        note={usage.monthResetsAt ? `Resets ${day(usage.monthResetsAt)}` : "The 30-day period starts with your first request"}
+        note={usage.monthResetsAt ? `Resets ${day(usage.monthResetsAt)}` : "Built-in OpenRouter Free Pool active"}
       />
       {(gift > 0 || credits.available || credits.balance > 0) && (
         <div className="flex flex-col gap-1.5 border-t border-line pt-2.5 text-[12px]">
@@ -61,6 +91,31 @@ function Usage({ account }: { account: MeResponse }) {
               value={`${usd(credits.balanceCents)} left${credits.refilling ? ", refilling" : credits.autoRefill ? ", auto-refill on" : ""}`}
             />
           )}
+        </div>
+      )}
+      {isLocalOpenRouter && (
+        <div className="flex flex-col gap-1.5 border-t border-line pt-2.5 text-[12px]">
+          <label htmlFor="openrouter-custom-key" className="text-[11.5px] font-medium text-ink-2">
+            OpenRouter API Key (optional)
+          </label>
+          <div className="flex items-center gap-1.5">
+            <input
+              id="openrouter-custom-key"
+              type="password"
+              value={apiKeyDraft}
+              onChange={(e) => setApiKeyDraft(e.target.value)}
+              placeholder="Using built-in pool if blank"
+              className="h-7 min-w-0 flex-1 rounded-[6px] border border-line bg-field px-2 text-[11.5px] text-ink outline-none placeholder:text-ink-3"
+            />
+            <button
+              type="button"
+              onClick={saveCustomKey}
+              className="h-7 shrink-0 rounded-[6px] bg-ink px-2 text-[11.5px] font-medium text-surface hover:bg-ink/85"
+            >
+              {savedFlag ? "Saved" : "Save"}
+            </button>
+          </div>
+          <span className="text-[11px] leading-snug text-ink-3">Leave empty to use the built-in free key pool.</span>
         </div>
       )}
       {accountUrl && (

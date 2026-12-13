@@ -25,7 +25,7 @@ const SECTIONS: Section[] = [
     rows: [
       { does: "Show or hide Inspect", keys: key(toolShortcut("inspect")) },
       { does: "Show or hide Parts", keys: key(toolShortcut("parts")) },
-      { does: "Open or close Sakura", keys: ["⌃L"] },
+      { does: "Open or close Chat with Openwell", keys: ["⌃L"] },
       { does: "Menu of sheets", keys: ["⌘B"] },
       { does: "Undo", keys: ["⌘Z"] },
       { does: "Redo", keys: ["⇧⌘Z"] },

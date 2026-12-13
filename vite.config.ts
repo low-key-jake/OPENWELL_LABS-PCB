@@ -3,6 +3,7 @@ import { defineConfig, type Plugin } from "vite"
 import react from "@vitejs/plugin-react"
 import tailwindcss from "@tailwindcss/vite"
 import { themeScript } from "./src/store/themeScript"
+import { openrouterProxyPlugin } from "./host/openrouterProxyPlugin"
 
 /**
  * The packages the editor imports from the hosted app's monorepo, answered here
@@ -25,7 +26,7 @@ function themeBeforePaint(): Plugin {
 }
 
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), tailwindcss(), themeBeforePaint()],
+  plugins: [react(), tailwindcss(), themeBeforePaint(), openrouterProxyPlugin()],
   resolve: { alias: hostAliases },
   // The editor is written to be bundled by any host, and reads `process.env.NODE_ENV` rather than
   // `import.meta.env`. Mode-aware, so a production build never ships the development hook.

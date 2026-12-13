@@ -9,6 +9,7 @@ import { KicadImportDialog } from "../kicadImport/KicadImportDialog"
 import { ACCEPTED_EXTENSIONS, IMPORT_FORMATS, type DesignFormat } from "../kicadImport/formats"
 import { useKicadImport } from "../kicadImport/useKicadImport"
 import { SettingsMenu } from "../panels/SettingsMenu"
+import { OpenwellMark, OpenwellWordmark } from "../ui/OpenwellBrand"
 import {
   actionFailure,
   createStoredProject,
@@ -53,7 +54,7 @@ function ImportMenu({ onProjectFile, onDesign }: { onProjectFile: () => void; on
       </Button>
       {open && (
         <div role="menu" aria-label="Import from" className="absolute right-0 top-10 z-30 w-[300px] origin-top-right animate-pop-in rounded-[10px] border border-line bg-surface p-1 shadow-menu">
-          {item("project", "Cherry Blossom project", "A project file (.json) downloaded from Cherry Blossom", onProjectFile)}
+          {item("project", "Openwell Labs project", "A project file (.json) downloaded from Openwell Labs", onProjectFile)}
           <div className="mx-1 my-1 h-px bg-line" />
           {IMPORT_FORMATS.map((f) => item(f.id, f.label, f.files, () => onDesign(f.id)))}
         </div>
@@ -444,9 +445,9 @@ export function Dashboard({ storage }: { storage: ProjectStorage }) {
     >
       <header className="sticky top-0 z-20 border-b border-line bg-paper/85 backdrop-blur-md">
         <div className="mx-auto flex min-h-14 max-w-[1200px] flex-wrap items-center gap-2 px-6 py-2">
-          <a href="/" className="flex items-center gap-2 text-[15px] font-[750] tracking-[-0.01em] text-ink hover:opacity-90">
-            <img src="/logo.svg" alt="" className="size-[22px]" />
-            Cherry Blossom
+          <a href="/" className="flex items-center gap-2.5 text-[15px] font-[750] tracking-[-0.01em] text-ink hover:opacity-90">
+            <OpenwellMark className="h-[20px] w-[24px]" />
+            <OpenwellWordmark />
           </a>
           <span className="flex-1" />
           <SettingsMenu />
@@ -615,7 +616,7 @@ export function Dashboard({ storage }: { storage: ProjectStorage }) {
           <div className="flex flex-col items-center rounded-[16px] border-2 border-dashed border-brand/60 bg-surface px-12 py-10 text-center shadow-dialog">
             <FileUp size={26} className="text-brand" />
             <p className="mt-3 text-[15px] font-[650] text-ink">Drop to import</p>
-            <p className="mt-1 text-[13px] text-ink-2">A Cherry Blossom project file (.json), or a KiCad, Altium or EAGLE design, its files or its folder</p>
+            <p className="mt-1 text-[13px] text-ink-2">An Openwell Labs project file (.json), or a KiCad, Altium or EAGLE design, its files or its folder</p>
           </div>
         </div>
       )}

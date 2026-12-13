@@ -33,29 +33,121 @@ export interface ManagedModel {
   speed: number;
 }
 
-/** The roster the picker shows locked, under the plan that has each: none here. */
-export const MANAGED_MODELS: readonly ManagedModel[] = [];
+/** The roster the picker shows for the built-in OpenRouter Free agent. */
+export const MANAGED_MODELS: readonly ManagedModel[] = [
+  {
+    id: "nvidia/nemotron-3.5-super-vl:free",
+    label: "Nemotron 3.5 Super VL",
+    shortLabel: "Nemotron Super VL",
+    vendor: "NVIDIA",
+    tagline: "Fast free multimodal + tool-calling model (1M context); sees board renders too.",
+    creditWeight: 1,
+    defaultEffort: "medium",
+    smarts: 4,
+    speed: 4,
+  },
+  {
+    id: "nvidia/nemotron-3-ultra-550b-a55b:free",
+    label: "Nemotron 3 Ultra 550B",
+    shortLabel: "Nemotron Ultra",
+    vendor: "NVIDIA",
+    tagline: "Large 550B free reasoning + tool-calling model for complex multi-sheet & routing work.",
+    creditWeight: 1,
+    defaultEffort: "medium",
+    smarts: 4,
+    speed: 3,
+  },
+  {
+    id: "google/gemma-4-31b-it:free",
+    label: "Gemma 4 31B",
+    shortLabel: "Gemma 4 31B",
+    vendor: "Google",
+    tagline: "Google Gemma 4 31B free model with 262K context and tool calling.",
+    creditWeight: 1,
+    defaultEffort: "medium",
+    smarts: 3,
+    speed: 4,
+  },
+  {
+    id: "google/gemma-4-26b-a4b-it:free",
+    label: "Gemma 4 26B A4B",
+    shortLabel: "Gemma 4 26B",
+    vendor: "Google",
+    tagline: "Lightweight MoE Gemma 4 model for quick schematic edits and Q&A.",
+    creditWeight: 1,
+    defaultEffort: "low",
+    smarts: 3,
+    speed: 4,
+  },
+  {
+    id: "nvidia/nemotron-3.5-lightning:free",
+    label: "Nemotron 3.5 Lightning",
+    shortLabel: "Nemotron Lightning",
+    vendor: "NVIDIA",
+    tagline: "Ultra-fast free model tuned for rapid tool loops.",
+    creditWeight: 1,
+    defaultEffort: "low",
+    smarts: 3,
+    speed: 4,
+  },
+  {
+    id: "meta/muse-ember-1.1:free",
+    label: "Muse Ember 1.1",
+    shortLabel: "Muse Ember 1.1",
+    vendor: "Meta",
+    tagline: "Free 1M-context tool-capable assistant for circuit exploration.",
+    creditWeight: 1,
+    defaultEffort: "medium",
+    smarts: 3,
+    speed: 3,
+  },
+  {
+    id: "openrouter/free",
+    label: "OpenRouter Free Auto",
+    shortLabel: "Free Router",
+    vendor: "OpenRouter",
+    tagline: "Automatically picks an available OpenRouter free tool-capable endpoint.",
+    creditWeight: 1,
+    defaultEffort: "medium",
+    smarts: 3,
+    speed: 4,
+  },
+  {
+    id: "baidu/ernie-5.5-flash-preview",
+    label: "ERNIE 5.5 Flash",
+    shortLabel: "ERNIE 5.5 Flash",
+    vendor: "Baidu",
+    tagline: "Fast Baidu ERNIE 5.5 Flash with tool calling (~0.95s); uses OpenRouter pool/key credits (free preview ended).",
+    creditWeight: 1,
+    defaultEffort: "medium",
+    smarts: 4,
+    speed: 4,
+  },
+];
+
+const BY_ID = new Map(MANAGED_MODELS.map((m) => [m.id, m]));
 
 /**
- * What Auto runs when the plan has that model; otherwise the plan's first at its own effort. The
- * hosted app names one of its roster; this build has none, so a placeholder no plan lists.
+ * Default model when Auto is active.
  */
 export const AUTO_CHOICE: { readonly model: string; readonly effort: ReasoningEffort } = {
-  model: "auto/default",
+  model: "nvidia/nemotron-3.5-super-vl:free",
   effort: "medium",
 };
 
-/** The first plan that grants the model; with no roster, none does. */
-export function firstPlanWith(_id: string): ModelAccessPlan | null {
-  return null;
+/** The first plan that grants the model. */
+export function firstPlanWith(id: string): ModelAccessPlan | null {
+  return BY_ID.has(id) ? "free" : null;
 }
 
 export function describeManagedModel(id: string): ManagedModel {
+  const known = BY_ID.get(id);
+  if (known) return known;
   return {
     id,
     label: id,
-    shortLabel: id.slice(id.indexOf("/") + 1),
-    vendor: "",
+    shortLabel: id.slice(id.indexOf("/") + 1).replace(/:free$/, ""),
+    vendor: id.includes("/") ? id.slice(0, id.indexOf("/")) : "OpenRouter",
     tagline: "",
     creditWeight: 1,
     defaultEffort: "medium",
@@ -64,8 +156,10 @@ export function describeManagedModel(id: string): ManagedModel {
   };
 }
 
-/** "4× credits" for a model that counts more than one credit a token; never, here. */
-export function creditWeightLabel(_id: string): string | null {
+/** Label shown for token cost in the picker card. */
+export function creditWeightLabel(id: string): string | null {
+  if (id.endsWith(":free") || id === "openrouter/free") return "Free";
+  if (BY_ID.has(id)) return "Low cost";
   return null;
 }
 
@@ -74,7 +168,7 @@ export function modelNameWithWeight(id: string): string {
   return describeManagedModel(id).label;
 }
 
-/** What a model costs against the one a credit is counted in; null for one that counts 1:1, which is every one here. */
+/** What a model costs against the one a credit is counted in; null for free/1:1 models. */
 export function creditWeightNote(_id: string): string | null {
   return null;
 }
@@ -84,7 +178,8 @@ export function effortLabel(effort: ReasoningEffort, short = false): string {
   return effort === "low" ? "Low" : "High";
 }
 
-/** The plans that include the model ("Ultra and Max"); with no roster, none. */
-export function plansWithModel(_id: string): string {
-  return "";
+/** The plans that include the model. */
+export function plansWithModel(id: string): string {
+  if (id.endsWith(":free") || id === "openrouter/free") return "OpenRouter Free";
+  return BY_ID.has(id) ? "OpenRouter Pool" : "";
 }

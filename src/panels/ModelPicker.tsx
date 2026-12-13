@@ -295,7 +295,7 @@ function AutoCard({ models }: { models: string[] }) {
           <span className="text-[14px] font-semibold text-ink">Auto</span>
           <RecommendedTag />
         </div>
-        <span className="text-[12.5px] leading-snug text-ink-2">Sakura picks the model and how long it thinks for each message.</span>
+        <span className="text-[12.5px] leading-snug text-ink-2">Openwell picks the model and how long it thinks for each message.</span>
       </div>
       <span className="border-t border-line pt-2.5 text-[11.5px] leading-snug text-ink-2">
         {!models.length ? (

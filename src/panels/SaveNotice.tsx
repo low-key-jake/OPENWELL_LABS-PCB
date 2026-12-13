@@ -61,15 +61,15 @@ export function SaveNotice() {
     )
   } else if (save.reason === "outdated") {
     text = app
-      ? "A newer version of Cherry Blossom saved this project. Install the latest version before editing it here."
-      : "A newer version of Cherry Blossom saved this project. Reload to update before editing it here."
+      ? "A newer version of Openwell Labs saved this project. Install the latest version before editing it here."
+      : "A newer version of Openwell Labs saved this project. Reload to update before editing it here."
     actions = app ? null : (
       <button className={ACTION} onClick={reload}>
         Reload
       </button>
     )
   } else if (save.reason === "unupgradable") {
-    text = "This project is too large to update to this version of Cherry Blossom, so changes to it can't be saved."
+    text = "This project is too large to update to this version of Openwell Labs, so changes to it can't be saved."
   } else {
     text =
       save.reason === "forbidden"

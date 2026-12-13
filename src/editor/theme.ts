@@ -46,9 +46,9 @@ export interface SchPalette {
 // cream paper, blue wires and junctions, dark red symbols on pale yellow bodies, teal pin
 // names. Selection is green so it never reads as a wire.
 export const SCH_LIGHT: SchPalette = {
-  paper: "#f8f7f1",
-  outside: "#e9e7de",
-  grid: "#b4b2a8",
+  paper: "#ffffff",
+  outside: "#f4f4f5",
+  grid: "#d4d4d8",
   frame: "#7a5a52",
   outline: "#840000",
   ink: "#24211c",
@@ -86,16 +86,16 @@ export const SCH_LIGHT: SchPalette = {
 // Dark: warm light ink on the plum-dark paper of the app's dark theme, box symbols raised a
 // step off the paper, and bright copper wires so nets read first.
 export const SCH_DARK: SchPalette = {
-  paper: "#171419",
-  outside: "#0e0c0f",
-  grid: "#3a353a",
-  frame: "#8a8088",
-  outline: "#e6e1d8",
-  ink: "#e6e1d8",
-  ink2: "#a5a39d",
-  ink3: "#7d7871",
-  pinNumber: "#a5a39d",
-  body: "#201c20",
+  paper: "#000000",
+  outside: "#09090b",
+  grid: "#27272a",
+  frame: "#71717a",
+  outline: "#f4f4f5",
+  ink: "#ffffff",
+  ink2: "#a1a1aa",
+  ink3: "#71717a",
+  pinNumber: "#a1a1aa",
+  body: "#121212",
   wire: "#e08b52",
   junction: "#e08b52",
   label: "#2f2119",
@@ -130,10 +130,10 @@ export const useSch = (): SchPalette => useTheme((s) => (s.scheme === "dark" ? S
 // The layer worked on is drawn in front in its full colour over a black substrate, the others
 // softer behind it (`copperLook`), so every trace and pad of the front layer stands out.
 export const PCB = {
-  outside: "#121115",
+  outside: "#0a0a0a",
   grid: "rgba(255,255,255,0.08)",
   gridMajor: "rgba(255,255,255,0.055)",
-  board: "#050406",
+  board: "#000000",
   edge: "#e2cd6e",
   topCopper: "#ff3b3b",
   topPour: "#c4161f",

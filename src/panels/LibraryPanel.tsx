@@ -322,7 +322,7 @@ function NotFound({ query, prominent, onImport }: { query: string; prominent: bo
       <div className="mt-2">
         <button disabled={busy} onClick={ask} className={row}>
           <Sparkles size={13} className="shrink-0 text-brand" />
-          <span className="truncate">Not here? Ask Sakura to create it</span>
+          <span className="truncate">Not here? Chat with Openwell to create it</span>
         </button>
         {onImport && (
           <button onClick={onImport} className={row}>
@@ -339,13 +339,13 @@ function NotFound({ query, prominent, onImport }: { query: string; prominent: bo
       <button
         disabled={busy}
         onClick={ask}
-        className="mx-auto mt-2 inline-flex h-7 items-center gap-1.5 rounded-full bg-brand px-3 text-[12px] font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50"
+        className="mx-auto mt-2 inline-flex h-7 items-center gap-1.5 rounded-full bg-brand px-3 text-[12px] font-medium text-on-brand transition-opacity hover:opacity-90 disabled:opacity-50"
       >
         <Sparkles size={13} />
-        Create it with Sakura
+        Create it with Openwell
       </button>
       <p className="mt-2 text-[11px] leading-snug text-ink-3">
-        {busy ? "Sakura is busy. Try again when it finishes." : "It builds the symbol and footprint from supplier data or the datasheet."}
+        {busy ? "Openwell is busy. Try again when it finishes." : "It builds the symbol and footprint from supplier data or the datasheet."}
       </p>
       {onImport && (
         <button

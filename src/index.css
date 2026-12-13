@@ -17,40 +17,41 @@
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, monospace;
 
-  --color-paper: #faf7f0;
-  --color-surface: #fffdf7;
-  --color-chrome: #f2eee4;
-  --color-chrome-2: #e9e4d8;
+  --color-paper: #ffffff;
+  --color-surface: #ffffff;
+  --color-chrome: #f5f5f5;
+  --color-chrome-2: #e4e4e7;
   /* The selected segment of a segmented control, raised off its chrome-2 track. */
-  --color-raised: #fffdf7;
-  --color-hover: #f7f3ea;
-  --color-field: #fffdf7;
-  --color-line: #ddd6c8;
-  --color-ink: #1f1c18;
-  --color-ink-2: #6f6a60;
-  --color-ink-3: #a29b8f;
+  --color-raised: #ffffff;
+  --color-hover: #f4f4f5;
+  --color-field: #ffffff;
+  --color-line: #e4e4e7;
+  --color-ink: #09090b;
+  --color-ink-2: #52525b;
+  --color-ink-3: #a1a1aa;
 
-  /* The brand cherry (#e0335e, the app icon's colour). */
-  --color-brand: oklch(0.6 0.206 12.4);
-  --color-brand-soft: #fbe5eb;
-  --color-silk: #f3f0f9;
+  /* Pure black-and-white Openwell Labs accent palette. */
+  --color-brand: #09090b;
+  --color-on-brand: #ffffff;
+  --color-brand-soft: #f4f4f5;
+  --color-silk: #f4f4f5;
   --color-top: #ff3b3b;
   --color-bottom: #4a5bff;
 
-  --color-select: #2f6bff;
-  --color-select-soft: #dfe7ff;
+  --color-select: #09090b;
+  --color-select-soft: #e4e4e7;
   /* The active tool in a toolbar. */
-  --color-active: #1f1c18;
-  --color-on-active: #fffdf7;
+  --color-active: #09090b;
+  --color-on-active: #ffffff;
   --color-danger: #cf3a3d;
   --color-danger-soft: #fbe9e9;
   --color-warn: #b97c12;
   --color-ok: #2f8a57;
 
-  --shadow-chip: 0 1px 2px rgba(31, 28, 24, 0.12);
-  --shadow-float: 0 4px 14px rgba(31, 28, 24, 0.1);
-  --shadow-menu: 0 12px 32px rgba(31, 28, 24, 0.18);
-  --shadow-dialog: 0 18px 48px rgba(31, 28, 24, 0.22);
+  --shadow-chip: 0 1px 2px rgba(0, 0, 0, 0.08);
+  --shadow-float: 0 4px 14px rgba(0, 0, 0, 0.08);
+  --shadow-menu: 0 12px 32px rgba(0, 0, 0, 0.14);
+  --shadow-dialog: 0 18px 48px rgba(0, 0, 0, 0.18);
 
   --radius-ctl: 6px;
   --radius-panel: 10px;
@@ -98,42 +99,43 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --color-paper: #171419;
-  --color-chrome: #1b181c;
-  --color-surface: #201c20;
-  --color-chrome-2: #2a262a;
-  --color-raised: #3a353a;
-  --color-hover: #262226;
-  --color-field: #141115;
-  --color-line: #332e33;
-  --color-ink: #f8f5ee;
-  --color-ink-2: #a5a39d;
-  --color-ink-3: #7d7871;
+  --color-paper: #000000;
+  --color-chrome: #0a0a0a;
+  --color-surface: #121212;
+  --color-chrome-2: #1c1c1e;
+  --color-raised: #27272a;
+  --color-hover: #18181b;
+  --color-field: #09090b;
+  --color-line: #27272a;
+  --color-ink: #ffffff;
+  --color-ink-2: #a1a1aa;
+  --color-ink-3: #71717a;
 
-  --color-brand: oklch(0.63 0.205 13);
-  --color-brand-soft: #3a1d26;
-  --color-silk: #f3f0f9;
+  --color-brand: #ffffff;
+  --color-on-brand: #000000;
+  --color-brand-soft: #1c1c1e;
+  --color-silk: #f4f4f5;
 
-  --color-select: #6b97ff;
-  --color-select-soft: #1f2a48;
-  --color-active: oklch(0.63 0.205 13);
-  --color-on-active: #ffffff;
+  --color-select: #ffffff;
+  --color-select-soft: #27272a;
+  --color-active: #ffffff;
+  --color-on-active: #000000;
   --color-danger: #ff6b6b;
   --color-danger-soft: #3a1e22;
   --color-warn: #e9aa3c;
   --color-ok: #4cc583;
 
-  --shadow-chip: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-float: 0 4px 16px rgba(0, 0, 0, 0.45);
-  --shadow-menu: 0 14px 36px rgba(0, 0, 0, 0.55);
-  --shadow-dialog: 0 22px 56px rgba(0, 0, 0, 0.6);
+  --shadow-chip: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-float: 0 4px 16px rgba(0, 0, 0, 0.6);
+  --shadow-menu: 0 14px 36px rgba(0, 0, 0, 0.7);
+  --shadow-dialog: 0 22px 56px rgba(0, 0, 0, 0.75);
 }
 
 /* The dark stage board previews sit on, in both themes, with a faint grid like the PCB canvas's. */
 .studio {
   background:
-    radial-gradient(circle, rgb(255 255 255 / 0.07) 0.75px, transparent 1.25px) center / 14px 14px,
-    radial-gradient(120% 90% at 50% 35%, #2a2832 0%, #17161b 100%);
+    radial-gradient(circle, rgb(255 255 255 / 0.08) 0.75px, transparent 1.25px) center / 14px 14px,
+    radial-gradient(120% 90% at 50% 35%, #18181b 0%, #000000 100%);
 }
 
 /* Designators, net names and coordinates. */

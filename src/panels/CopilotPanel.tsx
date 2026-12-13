@@ -142,7 +142,7 @@ export function CopilotPanel() {
   }, [draft])
 
   if (!projectId) {
-    return <div className="flex h-full items-center justify-center p-6 text-ink-3">Open a project to use Sakura.</div>
+    return <div className="flex h-full items-center justify-center p-6 text-ink-3">Open a project to chat with Openwell.</div>
   }
 
   const submit = (text = draft) => {
@@ -208,9 +208,9 @@ export function CopilotPanel() {
       : gate === "looking"
         ? "Looking for your agents…"
         : gate === "signin"
-          ? "Sign in to use Sakura"
+          ? "Sign in to use Openwell"
           : gate === "viewer"
-            ? "View only: Sakura works on projects you can edit"
+            ? "View only: Openwell works on projects you can edit"
             : gate === "unavailable"
               ? "Not included in your plan"
               : entries.length
@@ -220,7 +220,7 @@ export function CopilotPanel() {
   return (
     <div className="relative flex min-h-0 flex-1 flex-col bg-surface" {...drag}>
       <div className="flex h-11 shrink-0 items-center gap-2 border-b border-line pl-3.5 pr-1.5">
-        <h2 className="text-[13px] font-[650] text-ink">Sakura</h2>
+        <h2 className="text-[13px] font-[650] text-ink">Chat with Openwell</h2>
         <div className="ml-auto flex items-center">
           <IconButton label="New chat" disabled={!entries.length && !opening} onClick={startNew}>
             <SquarePen size={15} />
@@ -233,7 +233,7 @@ export function CopilotPanel() {
             {historyOpen && <ChatHistory projectId={projectId} activeChat={activeChat} onPick={pick} />}
           </div>
           {account && !agent && !looking && <UsageMenu account={account} disabled={!ready} />}
-          <IconButton label="Close Sakura" shortcut="⌃L" onClick={() => useUi.getState().setCopilotOpen(false)}>
+          <IconButton label="Close Openwell" shortcut="⌃L" onClick={() => useUi.getState().setCopilotOpen(false)}>
             <X size={14} />
           </IconButton>
         </div>
@@ -311,7 +311,7 @@ export function CopilotPanel() {
           picker={hostAgents && agents ? <AgentPicker agents={agents} current={agent} disabled={running} /> : null}
         />
         {running && !runningHere && (
-          <p className="px-1 text-[11px] text-ink-3">{runningProject === projectId ? "Sakura is busy in another chat." : "Sakura is busy in another project."}</p>
+          <p className="px-1 text-[11px] text-ink-3">{runningProject === projectId ? "Openwell is busy in another chat." : "Openwell is busy in another project."}</p>
         )}
       </div>
     </div>
@@ -350,7 +350,7 @@ function ChatHistory({ projectId, activeChat, onPick }: { projectId: string; act
         {chats === null ? (
           <ChatListBones />
         ) : shown.length === 0 ? (
-          <p className="px-2 py-3 text-[12px] text-ink-3">{words ? "No chat matches." : "No chats yet. What you ask Sakura in this project is kept here."}</p>
+          <p className="px-2 py-3 text-[12px] text-ink-3">{words ? "No chat matches." : "No chats yet. Your Openwell conversations in this project are kept here."}</p>
         ) : (
           <ul aria-label="Chats">
             {shown.map((chat) => (
@@ -446,7 +446,7 @@ function LinkButton({ href, quiet, children }: { href: string | undefined; quiet
       className={
         quiet
           ? "inline-flex h-7 items-center gap-1 rounded-full border border-brand/40 px-3 text-[12px] font-medium text-ink transition-colors hover:bg-brand-soft"
-          : "inline-flex h-7 items-center gap-1 rounded-full bg-brand px-3 text-[12px] font-medium text-white transition-opacity hover:opacity-90"
+          : "inline-flex h-7 items-center gap-1 rounded-full bg-brand px-3 text-[12px] font-medium text-on-brand transition-opacity hover:opacity-90"
       }
     >
       {children}
@@ -524,12 +524,12 @@ function GateNotice({ gate, agent }: { gate: Exclude<Gate, null | "upgrade">; ag
     )
   }
   if (gate === "viewer") {
-    return <Notice title="This project is shared with you to view">Sakura changes the board, so it works on projects you can edit. Ask the owner for edit access.</Notice>
+    return <Notice title="This project is shared with you to view">Openwell changes the board, so it works on projects you can edit. Ask the owner for edit access.</Notice>
   }
   if (gate === "signin") {
     return (
       <Notice
-        title="Sign in to use Sakura"
+        title="Sign in to chat with Openwell"
         action={
           host?.signIn && (
             <Button variant="primary" onClick={signIn}>
@@ -539,11 +539,11 @@ function GateNotice({ gate, agent }: { gate: Exclude<Gate, null | "upgrade">; ag
           )
         }
       >
-        Sakura runs on your Cherry Blossom plan.
+        Openwell runs on your Openwell Labs plan.
       </Notice>
     )
   }
-  return <Notice title="Sakura isn't enabled for your account yet">Your boards are still here to edit by hand and export.</Notice>
+  return <Notice title="Openwell isn't enabled for your account yet">Your boards are still here to edit by hand and export.</Notice>
 }
 
 function EmptyState({
@@ -570,15 +570,15 @@ function EmptyState({
             Design with {agent.name}
           </h2>
           <p className="mt-1 text-ink-2">
-            Describe a circuit or a change. {agent.name} works on this board with Sakura's tools, on your own plan: it picks parts, places them, wires them up
+            Describe a circuit or a change. {agent.name} works on this board with Openwell&apos;s tools, on your own plan: it picks parts, places them, wires them up
             and routes the board, and every change can be undone.
           </p>
         </div>
       ) : (
         <div>
-          <h2 className="text-[15px] font-semibold">Design with Sakura</h2>
+          <h2 className="text-[15px] font-semibold">Chat with Openwell</h2>
           <p className="mt-1 text-ink-2">
-            Describe a circuit or a change. Sakura picks parts, creates the ones the library doesn't have, places them and wires them up.
+            Describe a circuit or a change. Openwell picks parts, creates the ones the library doesn&apos;t have, places them and wires them up.
           </p>
         </div>
       )}
